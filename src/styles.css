@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+/*
+ * Forma tokens. Components only ever use these names; each theme sets the values.
+ * Text pairs meet WCAG AA (4.5:1) in both themes; see the Tokens page.
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --forma-bg: #ffffff;
+  --forma-surface: #f5f5f8;
+  --forma-ink: #16161d;
+  --forma-muted: #5d5d6c;
+  --forma-line: #e2e2ea;
+  --forma-accent: #5b47e0;
+  --forma-accent-strong: #4a36cc;
+  --forma-accent-ink: #ffffff;
+  --forma-accent-soft: #ecebfd;
+  --forma-accent-text: #4532c4;
+  --forma-success: #1b7047;
+  --forma-success-soft: #e3f4ea;
+  --forma-warning: #8a4b00;
+  --forma-warning-soft: #fcefd9;
+  --forma-danger: #c02a37;
+  --forma-danger-soft: #fce8ea;
+  --forma-danger-ink: #ffffff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --forma-bg: #0e0e13;
+  --forma-surface: #17171f;
+  --forma-ink: #f1f1f6;
+  --forma-muted: #a6a6b8;
+  --forma-line: #2b2b38;
+  --forma-accent: #8d7dff;
+  --forma-accent-strong: #a397ff;
+  --forma-accent-ink: #0e0e13;
+  --forma-accent-soft: #24203f;
+  --forma-accent-text: #b4aaff;
+  --forma-success: #55cf8e;
+  --forma-success-soft: #14271d;
+  --forma-warning: #f2b456;
+  --forma-warning-soft: #2c2111;
+  --forma-danger: #ff7a83;
+  --forma-danger-soft: #2e1519;
+  --forma-danger-ink: #0e0e13;
+}
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--forma-bg);
+  --color-surface: var(--forma-surface);
+  --color-ink: var(--forma-ink);
+  --color-muted: var(--forma-muted);
+  --color-line: var(--forma-line);
+  --color-accent: var(--forma-accent);
+  --color-accent-strong: var(--forma-accent-strong);
+  --color-accent-ink: var(--forma-accent-ink);
+  --color-accent-soft: var(--forma-accent-soft);
+  --color-accent-text: var(--forma-accent-text);
+  --color-success: var(--forma-success);
+  --color-success-soft: var(--forma-success-soft);
+  --color-warning: var(--forma-warning);
+  --color-warning-soft: var(--forma-warning-soft);
+  --color-danger: var(--forma-danger);
+  --color-danger-soft: var(--forma-danger-soft);
+  --color-danger-ink: var(--forma-danger-ink);
+  --color-frame: #f5f4f0;
+}
+
+/* Progress: native element, styled in every engine; indeterminate shows a sliding bar. */
+.forma-progress {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--forma-line);
+  --fill: var(--forma-accent);
+}
+.forma-progress-success { --fill: var(--forma-success); }
+.forma-progress-danger { --fill: var(--forma-danger); }
+.forma-progress::-webkit-progress-bar { background: var(--forma-line); border-radius: 999px; }
+.forma-progress::-webkit-progress-value { background: var(--fill); border-radius: 999px; }
+.forma-progress::-moz-progress-bar { background: var(--fill); border-radius: 999px; }
+.forma-progress:indeterminate {
+  background: linear-gradient(90deg, transparent 0 25%, var(--fill) 25% 55%, transparent 55%) var(--forma-line);
+  background-size: 200% 100%;
+  animation: forma-indeterminate 1.4s linear infinite;
+}
+.forma-progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.forma-progress:indeterminate::-moz-progress-bar { background: transparent; }
+
+@keyframes forma-indeterminate {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+html {
+  background: var(--forma-bg);
+  color: var(--forma-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--forma-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
