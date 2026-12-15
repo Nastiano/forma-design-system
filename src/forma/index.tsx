@@ -53,7 +53,7 @@ export function Button({
         className,
       )}
     >
-      {loading && <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent" aria-hidden />}
+      {loading && <span className="size-4 motion-safe:animate-spin rounded-full border-2 border-current border-r-transparent" aria-hidden />}
       {children}
     </button>
   )
