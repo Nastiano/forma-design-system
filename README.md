@@ -24,4 +24,4 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS 4, lucide-react. No backend.
 
 ## Licence
 
-Not yet decided.
+MIT — see [LICENSE](LICENSE). Demo data and illustrations in this repository are invented.
